@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>更新記録</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+    body { font-family: Arial, sans-serif; background-color: #f9f9f9; color: #333; margin: 0; padding: 0; display: flex; justify-content: center; }
+    .container { display: flex; flex-direction: column; align-items: center; padding: 10px 20px 40px 20px; width: 100%; box-sizing: border-box; }
+    
+    .content { width: auto; margin-bottom: 10px; }
+    .content2 { width: auto; }
+    .content_score_rank { width: auto; }
+    h1, h2 { text-align: center; color: #555; margin: 0; }
+    h1 { font-size: 1.2em; margin-top: 0; margin-bottom: 5px; }
+    h2 { font-size: 0.9em; margin-bottom: 15px; }
+    .section { margin-bottom: 12px; border-radius: 4px; padding: 8px; font-size: 0.9em; }
+    .max { background: linear-gradient(135deg, rgba(255,182,193,0.2), rgba(255,223,186,0.2), rgba(186,255,201,0.2)); }
+    .pfc { background: linear-gradient(135deg, rgba(255,182,193,0.2), rgba(255,223,186,0.2), rgba(186,255,201,0.2)); }
+    .fc { background: linear-gradient(135deg, rgba(255,182,193,0.2), rgba(255,223,186,0.2), rgba(186,255,201,0.2)); }
+    .exh { background-color: #fff4e6; }
+    .hc { background-color: #ffebeb; }
+    .nc { background-color: #e6f7ff; }
+    .ec { background-color: #ebffeb; }
+    .a-ec { background-color: #ffedfe; }
+    .failed { background-color: #eeeeee; }
+    .bp { background-color: #eeeeee; }
+    .score { background-color: #eeeeee; }
+    .s_max_minus { background: linear-gradient(135deg, rgba(255,182,193,0.2), rgba(255,223,186,0.2), rgba(186,255,201,0.2)); }
+    .s_aaa { background: linear-gradient(135deg, #FFF9E6, #FFF2C6); }
+    .s_aa { background: linear-gradient(135deg, #F5F5F5, #E8E8E8); }
+    .s_a { background-color: #FFEAE0; }
+    .section h3 { background-color: #ffffff; padding: 5px; margin: 0; font-size: 1em; text-align: center; color: #333; border-radius: 4px; }
+    ul { list-style-type: none; padding: 0; margin: 5px 0; }
+    li { background-color: #fff; margin: 5px 0; padding: 4px 6px; border-radius: 4px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); display: flex; align-items: center; }
+    
+    li.highlighted { background-color: #ffff00 !important; font-weight: bold; }
+    
+    .levels { font-weight: bold; color: #333; width: 160px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; flex-shrink: 0; }
+    .change { color: #333; width: 160px; text-align: left; white-space: nowrap; flex-shrink: 0; }
+    .delta { color: #333; width: 60px; text-align: left; white-space: nowrap; flex-shrink: 0; }
+    .title { 
+        color: #333; 
+        text-align: left; 
+        white-space: nowrap; 
+        overflow: hidden; 
+        text-overflow: ellipsis; 
+        max-width: 400px; 
+        min-width: 0; 
+    }
+    
+    .right-info { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; padding-left: 10px; font-size: 0.9em; }
+    .lamp-change { display: flex; align-items: center; justify-content: center; gap: 4px; color: #666; width: 45px; flex-shrink: 0; }
+    .lamp-box { width: 14px; height: 14px; border-radius: 2px; box-sizing: border-box; display: inline-block; }
+    .lamp-bp { color: #444; background-color: #f0f0f0; padding: 2px 6px; border-radius: 4px; border: 1px solid #ddd; width: 80px; text-align: center; box-sizing: border-box; flex-shrink: 0; }
+    .lamp-score { color: #444; background-color: #e6f7ff; padding: 2px 6px; border-radius: 4px; border: 1px solid #b3e5fc; width: 120px; text-align: center; box-sizing: border-box; flex-shrink: 0; }
+    
+    .control-panel { text-align: center; margin-bottom: 20px; }
+    .control-btn { padding: 8px 16px; margin: 0 10px; font-size: 14px; cursor: pointer; border: 1px solid #ccc; border-radius: 4px; background-color: #fff; }
+    .control-btn:hover { background-color: #f0f0f0; }
+    .row-checkbox { display: none; margin-right: 10px; cursor: pointer; flex-shrink: 0; }
+    .hidden-row { display: none !important; }
+    .hidden-section { display: none !important; }
+    .hidden-count { text-align: center; font-weight: bold; padding-top: 4px; display: none; }
+    .edit-mode .row-checkbox { display: inline-block; }
+    .edit-mode .marked-for-deletion { opacity: 0.4; background-color: #ffe6e6; }
+    .edit-mode li { cursor: pointer; transition: background-color 0.2s; }
+    .edit-mode li:hover { background-color: #f0f8ff; }
+    .screenshot-mode { padding: 5px !important; width: max-content !important; min-width: 480px !important; flex-shrink: 0 !important; background-color: #f9f9f9; }
+    .screenshot-mode .spacer { display: none !important; }
+    .screenshot-mode .control-panel { display: none !important; }
+
+    .timeline-wrapper { 
+        width: max-content;
+        min-width: 600px;
+        max-width: 100%; 
+        display: none; 
+        margin-top: 10px; 
+    }
+    .timeline { 
+        position: relative; 
+        padding: 10px 0; 
+        width: 100%;
+    }
+    .timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 108px; width: 4px; background: #dcdcdc; border-radius: 2px; }
+    .timeline-item { 
+        display: flex; 
+        align-items: center; 
+        position: relative; 
+        margin: 5px 0; 
+        width: 100%; 
+        font-size: 0.9em; 
+        transition: background-color 0.2s; 
+        border-radius: 4px; 
+        padding: 2px 0; 
+    }
+    .timeline-item .row-checkbox { position: absolute; left: -25px; margin: 0; }
+    .edit-mode .timeline-item { cursor: pointer; }
+    .edit-mode .timeline-item:hover { background-color: #f0f8ff; }
+    .time-label { width: 85px; text-align: right; padding-right: 28px; font-size: 0.85em; color: #777; font-weight: bold; flex-shrink: 0; line-height: 1.3; }
+    .timeline-dot { position: absolute; left: 100px; width: 14px; height: 14px; border-radius: 50%; border: 3px solid #f9f9f9; box-shadow: 0 0 0 2px #dcdcdc, 0 2px 4px rgba(0,0,0,0.2); z-index: 1; }
+    .rainbow-dot { background: linear-gradient(135deg, #ffb6c1, #ffdfba, #baffc9) !important; }
+   .timeline-content { 
+        flex-grow: 1;
+        background-color: #fff; 
+        border-radius: 4px; 
+        padding: 4px 6px; 
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); 
+        display: flex; 
+        align-items: center; 
+        margin-left: 10px; 
+        margin-right: 8px; 
+        position: relative; 
+        min-width: 0; 
+        box-sizing: border-box; 
+        height: 31px; 
+    }
+    .timeline-content::before { content: ''; position: absolute; left: -8px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-right: 6px solid #fff; }
+    .song-info-row { 
+        display: flex; 
+        align-items: center; 
+        width: 100%;
+        min-width: 0; 
+    }
+    .stat-group { display: flex; align-items: center; gap: 15px; flex-shrink: 0; margin-left: 8px; }
+    .stat-text { color: #444; font-size: 0.9em; white-space: nowrap; }
+    .bp-text { width: 95px; flex-shrink: 0; text-align: left; }
+    .sc-text { width: 200px; flex-shrink: 0; text-align: left; }
+    .diff-minus { color: #8888ff; font-weight: bold; font-size: 0.9em; margin-left: 4px; }
+    .diff-plus { color: #ffbb66; font-weight: bold; font-size: 0.9em; margin-left: 4px; }
+    .title a.ir-link { color: inherit; text-decoration: none; }
+    .title a.ir-link:hover { color: #1a73e8; text-decoration: underline; }
+
+    .st-view { width: 100%; display: flex; justify-content: center; margin-bottom: 8px; }
+    .st-panel { width: 100%; min-width: 560px; max-width: 660px; background: #fff; border-radius: 6px; padding: 6px 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); box-sizing: border-box; overflow-x: auto; }
+    .st-triple { display: flex; gap: 8px; }
+    .st-card { flex: 1; min-width: 0; background: #fafafa; border-radius: 6px; padding: 5px 6px 4px; }
+    .st-card h4 { margin: 0 0 3px; font-size: 0.8em; text-align: center; color: #555; }
+    .st-card h4 small { color: #888; font-weight: normal; }
+    .st-vcols { display: flex; align-items: flex-end; justify-content: space-around; gap: 5px; height: 84px; border-bottom: 1px solid #ddd; }
+    .st-vc { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; flex: 1; min-width: 0; height: 100%; }
+    .st-vbar { width: 70%; max-width: 26px; border-radius: 3px 3px 0 0; }
+    .st-vn { font-size: 0.7em; color: #555; height: 13px; line-height: 13px; }
+    .st-vl { font-size: 0.6em; color: #777; margin-top: 2px; white-space: nowrap; }
+    .st-stack { display: flex; gap: 2px; width: 100%; height: 16px; }
+    .st-seg { display: flex; align-items: center; justify-content: center; font-size: 0.72em; color: #333; border-radius: 2px; min-width: 3px; overflow: hidden; }
+    .st-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 2px; font-size: 0.78em; color: #555; }
+    .st-legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .st-sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+    .dy-panel { max-width: 720px; min-width: 640px; }
+    .dy-grid { display: grid; column-gap: 10px; align-items: center; }
+    .dy-grid > span { min-width: 0; }
+    .dy-h { font-size: 0.78em; font-weight: bold; color: #777; padding: 3px 0; border-bottom: 1px solid #ddd; }
+    .dy-r { font-size: 0.82em; padding: 4px 0; border-bottom: 1px solid #f0f0f0; }
+    .dy-off { color: #bbb; }
+    .dy-sum { font-weight: bold; border-top: 1px solid #ccc; border-bottom: 0; }
+    .dy-dt { font-weight: bold; color: #555; white-space: nowrap; }
+    .dy-dt small { color: #999; font-weight: normal; margin-left: 2px; }
+    .dy-bar { position: relative; height: 16px; background: #f3f3f3; border-radius: 3px; overflow: hidden; }
+    .dy-bar i { display: block; height: 100%; }
+    .dy-bar span { position: absolute; left: 5px; top: 0; line-height: 16px; font-size: 0.9em; color: #333; white-space: nowrap; }
+    .dy-lamp { display: flex; align-items: center; gap: 6px; }
+    .dy-lbx { flex: 1; min-width: 0; }
+    .dy-lamp em { font-style: normal; font-size: 0.9em; color: #555; min-width: 22px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1 style="font-size: 2em; margin-top: 0;">2026/12/06の記録</h1>
+    <h2 style="font-size: 1.5em; margin-bottom: 5px;">叩いたノーツ数: 157,420 / 1時間50分</h2>
+    <h2 style="font-size: 1.1em; font-weight: normal; color: #666; margin-top: 0; margin-bottom: 15px;">累計ノーツ: 125,795,004 / 累計プレイ時間: 1681時間31分</h2>
+<div id="diffView" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+<div class="st-view"><div class="st-panel"><div class="st-triple">
+<div class="st-card"><h4>ランプ更新 <small>14件</small></h4><div class="st-vcols"><div class="st-vc"><span class="st-vn">4</span><div class="st-vbar" style="height:56px;background:#ffcc66" title="EXH 4"></div><span class="st-vl">EXH</span></div><div class="st-vc"><span class="st-vn">4</span><div class="st-vbar" style="height:56px;background:#ff9999" title="HC 4"></div><span class="st-vl">HC</span></div><div class="st-vc"><span class="st-vn">2</span><div class="st-vbar" style="height:28px;background:#99ccff" title="NC 2"></div><span class="st-vl">NC</span></div><div class="st-vc"><span class="st-vn">4</span><div class="st-vbar" style="height:56px;background:#99ff99" title="EC 4"></div><span class="st-vl">EC</span></div></div></div>
+<div class="st-card"><h4>スコア・BP更新 <small>32件</small></h4><div class="st-vcols"><div class="st-vc"><span class="st-vn">12</span><div class="st-vbar" style="height:33px;background:#ffbb66" title="スコア 12"></div><span class="st-vl">スコア</span></div><div class="st-vc"><span class="st-vn">20</span><div class="st-vbar" style="height:56px;background:#8888ff" title="BP 20"></div><span class="st-vl">BP</span></div></div></div>
+</div></div>
+</div>
+<div class = "content">
+<div class="section exh">
+<h3 style="background-color: #ffd9b3; ">新規 EXH</h3>
+<ul>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">sl12,  乱打12</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=de6b8516132614b665aa8cdd46c654dc" target="_blank" rel="noopener noreferrer">Chase Mission[INSANE]</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #ff9999;"></span>→<span class="lamp-box" style="background-color: #ffcc66;"></span></span><span class="lamp-bp">BP:21</span><span class="lamp-score">AA+501 / 87.8%</span></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">sl6, Ude5</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=8432cf788207d90c4bab13cccf1d6a0e" target="_blank" rel="noopener noreferrer">New Windy Paradise [Refreshing]</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #ff9999;"></span>→<span class="lamp-box" style="background-color: #ffcc66;"></span></span><span class="lamp-bp">BP:9</span><span class="lamp-score">AAA+24 / 89.5%</span></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">st2,  重発狂3, 集2, ppp2</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=9041b7e56fb1b8fb5217fa3ea4a66b8e" target="_blank" rel="noopener noreferrer">ステラオーダー [EXPERT]</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #ff9999;"></span>→<span class="lamp-box" style="background-color: #ffcc66;"></span></span><span class="lamp-bp">BP:13</span><span class="lamp-score">AA+481 / 85.6%</span></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"></span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=017213c482652b19aa56d228774dafe2" target="_blank" rel="noopener noreferrer">BURNING　EMOTION -dreamin´dreamin´-</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #ffcc66;"></span></span><span class="lamp-bp">BP:1</span><span class="lamp-score">AAA+114 / 92.1%</span></span></li>
+</ul>
+<div class="hidden-count"></div>
+</div>
+<div class="section hc">
+<h3 style="background-color: #ffcccc; ">新規 HC</h3>
+<ul>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"></span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=407c4dcd039431f64da06c86b65e795d" target="_blank" rel="noopener noreferrer">My 8bit Reality [Curious Collection]</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #99ccff;"></span>→<span class="lamp-box" style="background-color: #ff9999;"></span></span><span class="lamp-bp">BP:52</span><span class="lamp-score">AA+320 / 83.5%</span></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"></span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=95f99a9c91102aee08d489348b5f1e06" target="_blank" rel="noopener noreferrer">Synthesizer M.H. [UNINSTALL]</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #ff9999;"></span></span><span class="lamp-bp">BP:64</span><span class="lamp-score">A / 74.2%</span></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"></span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=c0721b42a15138e7d274e2607cef2dff" target="_blank" rel="noopener noreferrer">荘厳なる朱き翼クリムゾン[EX]</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #ff9999;"></span></span><span class="lamp-bp">BP:48</span><span class="lamp-score">AA+68 / 79.3%</span></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"></span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=4599bfff2567bc4b3a75752b07f41f6c" target="_blank" rel="noopener noreferrer">E reviver -imaging you-(ManiaX)</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #ff9999;"></span></span><span class="lamp-bp">BP:38</span><span class="lamp-score">AA+392 / 84.8%</span></span></li>
+</ul>
+<div class="hidden-count"></div>
+</div>
+<div class="section nc">
+<h3 style="background-color: #ccefff; ">新規 NC</h3>
+<ul>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">dy(sub)0,  重発狂4</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=94db34de346eba42093fad5f541496da" target="_blank" rel="noopener noreferrer">LiRecTRiC -ReVivAl-</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #99ccff;"></span></span><span class="lamp-bp">BP:61</span><span class="lamp-score">AA+157 / 80.2%</span></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"> 重発狂4, 集4</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=5ae4ca8e7ed15156acb5ab87f441f22c" target="_blank" rel="noopener noreferrer">振り向かない黄泉の道(uet Remix) [Kvama]</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #99ff99;"></span>→<span class="lamp-box" style="background-color: #99ccff;"></span></span><span class="lamp-bp">BP:113</span><span class="lamp-score">A / 76.2%</span></span></li>
+</ul>
+<div class="hidden-count"></div>
+</div>
+<div class="section ec">
+<h3 style="background-color: #ccffcc; ">新規 EC</h3>
+<ul>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"> 重発狂5,  dl5, 集5</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bb084a4a2fafe3ce3281ea33fd4f16f8" target="_blank" rel="noopener noreferrer">日溜りの街－あ！－[ExtremeSpeed]</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #aaaaaa;"></span>→<span class="lamp-box" style="background-color: #99ff99;"></span></span><span class="lamp-bp">BP:100</span><span class="lamp-score">A / 66.8%</span></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">腕8, 集8</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=50de6b7068b84684ac924146a798e016" target="_blank" rel="noopener noreferrer">Natsuiroscape [Climax]</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #99ff99;"></span></span><span class="lamp-bp">BP:127</span><span class="lamp-score">A / 73.0%</span></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">集5</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=e7ee67a6b998c5267ced515e8ffb92e3" target="_blank" rel="noopener noreferrer">amen-amen [+懺悔+]</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #aaaaaa;"></span>→<span class="lamp-box" style="background-color: #99ff99;"></span></span><span class="lamp-bp">BP:146</span><span class="lamp-score">A / 72.4%</span></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"></span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=a53ddf46fbb306831d1382ef2e75fe73" target="_blank" rel="noopener noreferrer">only my minimal (EXTREME)</a></span><span class="right-info"><span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #99ff99;"></span></span><span class="lamp-bp">BP:57</span><span class="lamp-score">A / 76.4%</span></span></li>
+</ul>
+<div class="hidden-count"></div>
+</div>
+</div>
+<div class="content_score_rank">
+</div>
+<div class="content2">
+<div class="section bp">
+<h3 style="background-color: #dddddd;">BP更新</h3>
+<ul>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">sl12,  乱打12</span><span class="change"><span style=width:40px;display:inline-block;>　42</span>→<span style="color:#8888ff;font-weight:bold;"> 21</span></span><span class="delta">(<b>-21</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=de6b8516132614b665aa8cdd46c654dc" target="_blank" rel="noopener noreferrer">Chase Mission[INSANE]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">sl11,  乱打11, ppp-11</span><span class="change"><span style=width:40px;display:inline-block;>　16</span>→<span style="color:#8888ff;font-weight:bold;"> 11</span></span><span class="delta">(<b>-5</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=dd0f6f0dd924a53b3363c609ce0d1b0f" target="_blank" rel="noopener noreferrer">ファクトフィクション [ファクトフィジ横クション]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">sl9,  乱打9, ppp-9</span><span class="change"><span style=width:40px;display:inline-block;>　8</span>→<span style="color:#8888ff;font-weight:bold;"> 1</span></span><span class="delta">(<b>-7</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=cd0ed863400b8ff5261620b465faad90" target="_blank" rel="noopener noreferrer">Blue Shock [Missing-Lunar]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">sl6, Ude5</span><span class="change"><span style=width:40px;display:inline-block;>　49</span>→<span style="color:#8888ff;font-weight:bold;"> 9</span></span><span class="delta">(<b>-40</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=8432cf788207d90c4bab13cccf1d6a0e" target="_blank" rel="noopener noreferrer">New Windy Paradise [Refreshing]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">st6,  重発狂6, 集6</span><span class="change"><span style=width:40px;display:inline-block;>　179</span>→<span style="color:#8888ff;font-weight:bold;"> 154</span></span><span class="delta">(<b>-25</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=af0a6d6760d31da7492658fd33d712bb" target="_blank" rel="noopener noreferrer">Puckish Angel [Bivdu]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">st3, 腕3, ppp2</span><span class="change"><span style=width:40px;display:inline-block;>　30</span>→<span style="color:#8888ff;font-weight:bold;"> 14</span></span><span class="delta">(<b>-16</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=72f2cf64d3679bde268e943bceedcd32" target="_blank" rel="noopener noreferrer">熱帯夜の祭り [EX]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">st2,  重発狂3, 集2, ppp2</span><span class="change"><span style=width:40px;display:inline-block;>　36</span>→<span style="color:#8888ff;font-weight:bold;"> 13</span></span><span class="delta">(<b>-23</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=9041b7e56fb1b8fb5217fa3ea4a66b8e" target="_blank" rel="noopener noreferrer">ステラオーダー [EXPERT]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">st0, ▼19</span><span class="change"><span style=width:40px;display:inline-block;>　47</span>→<span style="color:#8888ff;font-weight:bold;"> 36</span></span><span class="delta">(<b>-11</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bc6cf4791e30e04f0079c806981840f9" target="_blank" rel="noopener noreferrer">YAKUI [SA]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">st0,  重発狂0, 集0, ppp-12</span><span class="change"><span style=width:40px;display:inline-block;>　10</span>→<span style="color:#8888ff;font-weight:bold;"> 5</span></span><span class="delta">(<b>-5</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=97c934c57b4c8295b9b257cf40f4c964" target="_blank" rel="noopener noreferrer">幸せの在り方 -fall into the Morion- [Mademoiselle]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"> 重発狂5,  dl5, 集5</span><span class="change"><span style=width:40px;display:inline-block;>　147</span>→<span style="color:#8888ff;font-weight:bold;"> 100</span></span><span class="delta">(<b>-47</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bb084a4a2fafe3ce3281ea33fd4f16f8" target="_blank" rel="noopener noreferrer">日溜りの街－あ！－[ExtremeSpeed]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"> 重発狂4, 集4</span><span class="change"><span style=width:40px;display:inline-block;>　184</span>→<span style="color:#8888ff;font-weight:bold;"> 113</span></span><span class="delta">(<b>-71</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=5ae4ca8e7ed15156acb5ab87f441f22c" target="_blank" rel="noopener noreferrer">振り向かない黄泉の道(uet Remix) [Kvama]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"> 重発狂3, 集3</span><span class="change"><span style=width:40px;display:inline-block;>　117</span>→<span style="color:#8888ff;font-weight:bold;"> 81</span></span><span class="delta">(<b>-36</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=82f352d02eb99e889eb4aa7023f70e48" target="_blank" rel="noopener noreferrer">Stargaze Station [UNIVERSE]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">腕7, 集7, ppp7</span><span class="change"><span style=width:40px;display:inline-block;>　159</span>→<span style="color:#8888ff;font-weight:bold;"> 153</span></span><span class="delta">(<b>-6</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=e5d971e45ac7cd546612bf837c308cbe" target="_blank" rel="noopener noreferrer">R4T5 [G4CH1]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"> dl6, 集6</span><span class="change"><span style=width:40px;display:inline-block;>　258</span>→<span style="color:#8888ff;font-weight:bold;"> 207</span></span><span class="delta">(<b>-51</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=c3ccbbbae61d0c9cdc46a25527413f71" target="_blank" rel="noopener noreferrer">FORBIDDEN [SEAL]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"> 連打複合5, 集6</span><span class="change"><span style=width:40px;display:inline-block;>　191</span>→<span style="color:#8888ff;font-weight:bold;"> 185</span></span><span class="delta">(<b>-6</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=2b00ff288a3e455e01e6fd86dbe5fedf" target="_blank" rel="noopener noreferrer">A.B.L.D. [M.J.L.D.]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">集7, ppp7</span><span class="change"><span style=width:40px;display:inline-block;>　160</span>→<span style="color:#8888ff;font-weight:bold;"> 152</span></span><span class="delta">(<b>-8</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=3a7ef24207dfe85729607a0901328f04" target="_blank" rel="noopener noreferrer">T.Y.H.Y. [STAY GOLD]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">集5</span><span class="change"><span style=width:40px;display:inline-block;>　179</span>→<span style="color:#8888ff;font-weight:bold;"> 146</span></span><span class="delta">(<b>-33</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=e7ee67a6b998c5267ced515e8ffb92e3" target="_blank" rel="noopener noreferrer">amen-amen [+懺悔+]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">集4, ppp4</span><span class="change"><span style=width:40px;display:inline-block;>　93</span>→<span style="color:#8888ff;font-weight:bold;"> 86</span></span><span class="delta">(<b>-7</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=620e56fcc62b80a05057f6ac29d67b20" target="_blank" rel="noopener noreferrer">Beat him to the Sharks! [POWER]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">集3, ppp3</span><span class="change"><span style=width:40px;display:inline-block;>　73</span>→<span style="color:#8888ff;font-weight:bold;"> 59</span></span><span class="delta">(<b>-14</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=5695b7a20586b8d25b342f122d4a0fbc" target="_blank" rel="noopener noreferrer">ジュウゴヤライダー [無免許]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"></span><span class="change"><span style=width:40px;display:inline-block;>　86</span>→<span style="color:#8888ff;font-weight:bold;"> 52</span></span><span class="delta">(<b>-34</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=407c4dcd039431f64da06c86b65e795d" target="_blank" rel="noopener noreferrer">My 8bit Reality [Curious Collection]</a></span></li>
+</ul>
+<div class="hidden-count"></div>
+</div>
+<div class="section score">
+<h3 style="background-color: #dddddd;">スコア更新</h3>
+<ul>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">sl12,  乱打12</span><span class="change">　AA+323</span>→<span style=width:70px;display:inline-block;><span style=color:#ffbb66;font-weight:bold;"> AA+501</span></span><span class="delta">(<b>+178</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=de6b8516132614b665aa8cdd46c654dc" target="_blank" rel="noopener noreferrer">Chase Mission[INSANE]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">sl6, Ude5</span><span class="change">　A</span>→<span style=width:70px;display:inline-block;><span style=color:#ffbb66;font-weight:bold;"> AAA+24</span></span><span class="delta">(<b>+484</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=8432cf788207d90c4bab13cccf1d6a0e" target="_blank" rel="noopener noreferrer">New Windy Paradise [Refreshing]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">st3, 腕3, ppp2</span><span class="change">　MAX-382</span>→<span style=width:70px;display:inline-block;><span style=color:#ffbb66;font-weight:bold;"> MAX-271</span></span><span class="delta">(<b>+111</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=72f2cf64d3679bde268e943bceedcd32" target="_blank" rel="noopener noreferrer">熱帯夜の祭り [EX]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">st2,  重発狂3, 集2, ppp2</span><span class="change">　AA+432</span>→<span style=width:70px;display:inline-block;><span style=color:#ffbb66;font-weight:bold;"> AA+481</span></span><span class="delta">(<b>+49</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=9041b7e56fb1b8fb5217fa3ea4a66b8e" target="_blank" rel="noopener noreferrer">ステラオーダー [EXPERT]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">st1,  重発狂2, 集1</span><span class="change">　AA+626</span>→<span style=width:70px;display:inline-block;><span style=color:#ffbb66;font-weight:bold;"> AAA+44</span></span><span class="delta">(<b>+107</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=92d393a060978c73317e2f47578e32a2" target="_blank" rel="noopener noreferrer">BIG LOVE [nerither]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">st0, ▼19</span><span class="change">　AA+112</span>→<span style=width:70px;display:inline-block;><span style=color:#ffbb66;font-weight:bold;"> AA+293</span></span><span class="delta">(<b>+181</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bc6cf4791e30e04f0079c806981840f9" target="_blank" rel="noopener noreferrer">YAKUI [SA]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"> 重発狂4, 集4</span><span class="change">　</span>　<span style=width:70px;display:inline-block;><span style=color:#ffbb66;font-weight:bold;"> A</span></span><span class="delta">(<b>+556</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=5ae4ca8e7ed15156acb5ab87f441f22c" target="_blank" rel="noopener noreferrer">振り向かない黄泉の道(uet Remix) [Kvama]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"> 重発狂3, 集3</span><span class="change">　AA+16</span>→<span style=width:70px;display:inline-block;><span style=color:#ffbb66;font-weight:bold;"> AA+67</span></span><span class="delta">(<b>+51</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=82f352d02eb99e889eb4aa7023f70e48" target="_blank" rel="noopener noreferrer">Stargaze Station [UNIVERSE]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"> dl6, 集6</span><span class="change">　</span>　<span style=width:70px;display:inline-block;><span style=color:#ffbb66;font-weight:bold;"> B</span></span><span class="delta">(<b>+110</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=c3ccbbbae61d0c9cdc46a25527413f71" target="_blank" rel="noopener noreferrer">FORBIDDEN [SEAL]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"> 連打複合7, 集7, ppp7</span><span class="change">　</span>　<span style=width:70px;display:inline-block;><span style=color:#ffbb66;font-weight:bold;"> A</span></span><span class="delta">(<b>+40</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=59f525c1e82b81a80810d4f4f012287d" target="_blank" rel="noopener noreferrer">PHAZE UPPER [Ain&apos;t too proud to rely on!]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels">集4, ppp4</span><span class="change">　A</span>→<span style=width:70px;display:inline-block;><span style=color:#ffbb66;font-weight:bold;"> AA+18</span></span><span class="delta">(<b>+78</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=620e56fcc62b80a05057f6ac29d67b20" target="_blank" rel="noopener noreferrer">Beat him to the Sharks! [POWER]</a></span></li>
+<li onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)"><input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)"><span class="levels"></span><span class="change">　AA+22</span>→<span style=width:70px;display:inline-block;><span style=color:#ffbb66;font-weight:bold;"> AA+320</span></span><span class="delta">(<b>+298</b>)</span><span class="title">　<a class="ir-link" href="https://bms-ir.org/new/song?songmd5=407c4dcd039431f64da06c86b65e795d" target="_blank" rel="noopener noreferrer">My 8bit Reality [Curious Collection]</a></span></li>
+</ul>
+<div class="hidden-count"></div>
+</div>
+</div>
+</div>
+<div id="timelineView" class="timeline-wrapper">
+    <div class="timeline">
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">2026/12/06<br>15:38</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">sl6, Ude5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=8432cf788207d90c4bab13cccf1d6a0e" target="_blank" rel="noopener noreferrer">New Windy Paradise [Refreshing]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #ff9999;"></span>→<span class="lamp-box" style="background-color: #ffcc66;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:9</span>
+                            <span class="stat-text sc-text">AAA+24 / 89.5%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">15:41</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"></span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=017213c482652b19aa56d228774dafe2" target="_blank" rel="noopener noreferrer">BURNING　EMOTION -dreamin´dreamin´-</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #ffcc66;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:1</span>
+                            <span class="stat-text sc-text">AAA+114 / 92.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">15:46</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">sl9,  乱打9, ppp-9</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=cd0ed863400b8ff5261620b465faad90" target="_blank" rel="noopener noreferrer">Blue Shock [Missing-Lunar]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:1<span class="diff-minus">(-7)</span></span>
+                            <span class="stat-text sc-text">AAA+270 / 94.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">15:49</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">sl11,  乱打11, ppp-11</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=dd0f6f0dd924a53b3363c609ce0d1b0f" target="_blank" rel="noopener noreferrer">ファクトフィクション [ファクトフィジ横クション]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:11<span class="diff-minus">(-5)</span></span>
+                            <span class="stat-text sc-text">AA+619 / 88.6%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">15:54</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">sl12,  乱打12</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=de6b8516132614b665aa8cdd46c654dc" target="_blank" rel="noopener noreferrer">Chase Mission[INSANE]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #ff9999;"></span>→<span class="lamp-box" style="background-color: #ffcc66;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:21</span>
+                            <span class="stat-text sc-text">AA+501 / 87.8%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">15:57</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st0, ▼19</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bc6cf4791e30e04f0079c806981840f9" target="_blank" rel="noopener noreferrer">YAKUI [SA]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:36<span class="diff-minus">(-11)</span></span>
+                            <span class="stat-text sc-text">AA+293 / 84.1%<span class="diff-plus">(+181)</span></span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:00</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st1,  重発狂2, 集1</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=92d393a060978c73317e2f47578e32a2" target="_blank" rel="noopener noreferrer">BIG LOVE [nerither]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:21</span>
+                            <span class="stat-text sc-text">AAA+44 / 89.6%<span class="diff-plus">(+107)</span></span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:03</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st2,  重発狂3, 集2, ppp2</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=9041b7e56fb1b8fb5217fa3ea4a66b8e" target="_blank" rel="noopener noreferrer">ステラオーダー [EXPERT]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #ff9999;"></span>→<span class="lamp-box" style="background-color: #ffcc66;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:13</span>
+                            <span class="stat-text sc-text">AA+481 / 85.6%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:08</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st3, 腕3, ppp2</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=72f2cf64d3679bde268e943bceedcd32" target="_blank" rel="noopener noreferrer">熱帯夜の祭り [EX]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:14<span class="diff-minus">(-16)</span></span>
+                            <span class="stat-text sc-text">MAX-271 / 96.3%<span class="diff-plus">(+111)</span></span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:14</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"></span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=407c4dcd039431f64da06c86b65e795d" target="_blank" rel="noopener noreferrer">My 8bit Reality [Curious Collection]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #99ccff;"></span>→<span class="lamp-box" style="background-color: #ff9999;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:52</span>
+                            <span class="stat-text sc-text">AA+320 / 83.5%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:18</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"></span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=95f99a9c91102aee08d489348b5f1e06" target="_blank" rel="noopener noreferrer">Synthesizer M.H. [UNINSTALL]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #ff9999;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:64</span>
+                            <span class="stat-text sc-text">A / 74.2%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:21</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"></span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=4599bfff2567bc4b3a75752b07f41f6c" target="_blank" rel="noopener noreferrer">E reviver -imaging you-(ManiaX)</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #ff9999;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:38</span>
+                            <span class="stat-text sc-text">AA+392 / 84.8%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:24</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"></span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=c0721b42a15138e7d274e2607cef2dff" target="_blank" rel="noopener noreferrer">荘厳なる朱き翼クリムゾン[EX]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #ff9999;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:48</span>
+                            <span class="stat-text sc-text">AA+68 / 79.3%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:27</div>
+            <div class="timeline-dot" style="background: #99ccff;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">dy(sub)0,  重発狂4</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=94db34de346eba42093fad5f541496da" target="_blank" rel="noopener noreferrer">LiRecTRiC -ReVivAl-</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #99ccff;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:61</span>
+                            <span class="stat-text sc-text">AA+157 / 80.2%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:31</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"></span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=a53ddf46fbb306831d1382ef2e75fe73" target="_blank" rel="noopener noreferrer">only my minimal (EXTREME)</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #99ff99;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:57</span>
+                            <span class="stat-text sc-text">A / 76.4%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:56</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=e7ee67a6b998c5267ced515e8ffb92e3" target="_blank" rel="noopener noreferrer">amen-amen [+懺悔+]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #aaaaaa;"></span>→<span class="lamp-box" style="background-color: #99ff99;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:146</span>
+                            <span class="stat-text sc-text">A / 72.4%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:03</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 重発狂5,  dl5, 集5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bb084a4a2fafe3ce3281ea33fd4f16f8" target="_blank" rel="noopener noreferrer">日溜りの街－あ！－[ExtremeSpeed]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:141<span class="diff-minus">(-6)</span></span>
+                            <span class="stat-text sc-text">A / 66.8%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:06</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 重発狂5,  dl5, 集5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bb084a4a2fafe3ce3281ea33fd4f16f8" target="_blank" rel="noopener noreferrer">日溜りの街－あ！－[ExtremeSpeed]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:126<span class="diff-minus">(-15)</span></span>
+                            <span class="stat-text sc-text">A / 66.8%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:10</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 重発狂5,  dl5, 集5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bb084a4a2fafe3ce3281ea33fd4f16f8" target="_blank" rel="noopener noreferrer">日溜りの街－あ！－[ExtremeSpeed]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #aaaaaa;"></span>→<span class="lamp-box" style="background-color: #99ff99;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:100</span>
+                            <span class="stat-text sc-text">A / 66.8%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:14</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st0,  重発狂0, 集0, ppp-12</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=97c934c57b4c8295b9b257cf40f4c964" target="_blank" rel="noopener noreferrer">幸せの在り方 -fall into the Morion- [Mademoiselle]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:5<span class="diff-minus">(-5)</span></span>
+                            <span class="stat-text sc-text">AAA+152 / 92.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:18</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> dl6, 集6</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=c3ccbbbae61d0c9cdc46a25527413f71" target="_blank" rel="noopener noreferrer">FORBIDDEN [SEAL]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:207<span class="diff-minus">(-51)</span></span>
+                            <span class="stat-text sc-text">B / 64.5%<span class="diff-plus">(+110)</span></span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:25</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 連打複合5, 集6</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=2b00ff288a3e455e01e6fd86dbe5fedf" target="_blank" rel="noopener noreferrer">A.B.L.D. [M.J.L.D.]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:185<span class="diff-minus">(-6)</span></span>
+                            <span class="stat-text sc-text">A / 66.8%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:30</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st6,  重発狂6, 集6</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=af0a6d6760d31da7492658fd33d712bb" target="_blank" rel="noopener noreferrer">Puckish Angel [Bivdu]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:154<span class="diff-minus">(-25)</span></span>
+                            <span class="stat-text sc-text">A / 76.8%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:33</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 連打複合7, 集7, ppp7</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=59f525c1e82b81a80810d4f4f012287d" target="_blank" rel="noopener noreferrer">PHAZE UPPER [Ain&apos;t too proud to rely on!]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:139</span>
+                            <span class="stat-text sc-text">A / 71.9%<span class="diff-plus">(+40)</span></span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:41</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集7, ppp7</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=3a7ef24207dfe85729607a0901328f04" target="_blank" rel="noopener noreferrer">T.Y.H.Y. [STAY GOLD]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:154<span class="diff-minus">(-6)</span></span>
+                            <span class="stat-text sc-text">A / 73.9%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:46</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集7, ppp7</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=3a7ef24207dfe85729607a0901328f04" target="_blank" rel="noopener noreferrer">T.Y.H.Y. [STAY GOLD]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:152<span class="diff-minus">(-2)</span></span>
+                            <span class="stat-text sc-text">A / 73.9%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:03</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">腕7, 集7, ppp7</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=e5d971e45ac7cd546612bf837c308cbe" target="_blank" rel="noopener noreferrer">R4T5 [G4CH1]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:153<span class="diff-minus">(-6)</span></span>
+                            <span class="stat-text sc-text">A / 72.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:13</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">腕8, 集8</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=50de6b7068b84684ac924146a798e016" target="_blank" rel="noopener noreferrer">Natsuiroscape [Climax]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #fff; border: 1px solid #333;"></span>→<span class="lamp-box" style="background-color: #99ff99;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:127</span>
+                            <span class="stat-text sc-text">A / 73.0%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:36</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 重発狂3, 集3</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=82f352d02eb99e889eb4aa7023f70e48" target="_blank" rel="noopener noreferrer">Stargaze Station [UNIVERSE]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:81<span class="diff-minus">(-36)</span></span>
+                            <span class="stat-text sc-text">AA+67 / 78.8%<span class="diff-plus">(+51)</span></span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:40</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集3, ppp3</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=5695b7a20586b8d25b342f122d4a0fbc" target="_blank" rel="noopener noreferrer">ジュウゴヤライダー [無免許]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:59<span class="diff-minus">(-14)</span></span>
+                            <span class="stat-text sc-text">AA+479 / 84.3%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:47</div>
+            <div class="timeline-dot" style="background: #99ccff;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 重発狂4, 集4</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=5ae4ca8e7ed15156acb5ab87f441f22c" target="_blank" rel="noopener noreferrer">振り向かない黄泉の道(uet Remix) [Kvama]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"><span class="lamp-box" style="background-color: #99ff99;"></span>→<span class="lamp-box" style="background-color: #99ccff;"></span></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:113</span>
+                            <span class="stat-text sc-text">A / 76.2%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:51</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集4, ppp4</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=620e56fcc62b80a05057f6ac29d67b20" target="_blank" rel="noopener noreferrer">Beat him to the Sharks! [POWER]</a></span>
+                    <span class="right-info">
+                        <span class="lamp-change"></span>
+                        <span class="stat-group">
+                            <span class="stat-text bp-text">BP:86<span class="diff-minus">(-7)</span></span>
+                            <span class="stat-text sc-text">AA+18 / 78.1%<span class="diff-plus">(+78)</span></span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="historyTimelineView" class="timeline-wrapper" style="display: none;">
+    <div class="timeline">
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">2026/12/06<br>15:34</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">sl4, ppp-4</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=f57c93ffabedb60b76a9f51f26aa84c7" target="_blank" rel="noopener noreferrer">FIRST PROMIZE[INSANE]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:6</span>
+                            <span class="lamp-score">AAA+165 / 93.3%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">15:38</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">sl6, Ude5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=8432cf788207d90c4bab13cccf1d6a0e" target="_blank" rel="noopener noreferrer">New Windy Paradise [Refreshing]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:9</span>
+                            <span class="lamp-score">AAA+24 / 89.5%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">15:41</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"></span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=017213c482652b19aa56d228774dafe2" target="_blank" rel="noopener noreferrer">BURNING　EMOTION -dreamin´dreamin´-</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:1</span>
+                            <span class="lamp-score">AAA+114 / 92.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">15:46</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">sl9,  乱打9, ppp-9</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=cd0ed863400b8ff5261620b465faad90" target="_blank" rel="noopener noreferrer">Blue Shock [Missing-Lunar]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:1</span>
+                            <span class="lamp-score">AAA+236 / 93.5%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">15:49</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">sl11,  乱打11, ppp-11</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=dd0f6f0dd924a53b3363c609ce0d1b0f" target="_blank" rel="noopener noreferrer">ファクトフィクション [ファクトフィジ横クション]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:11</span>
+                            <span class="lamp-score">AA+591 / 88.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">15:54</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">sl12,  乱打12</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=de6b8516132614b665aa8cdd46c654dc" target="_blank" rel="noopener noreferrer">Chase Mission[INSANE]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:21</span>
+                            <span class="lamp-score">AA+501 / 87.8%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">15:57</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st0, ▼19</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bc6cf4791e30e04f0079c806981840f9" target="_blank" rel="noopener noreferrer">YAKUI [SA]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:36</span>
+                            <span class="lamp-score">AA+293 / 84.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:00</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st1,  重発狂2, 集1</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=92d393a060978c73317e2f47578e32a2" target="_blank" rel="noopener noreferrer">BIG LOVE [nerither]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:30</span>
+                            <span class="lamp-score">AAA+44 / 89.6%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:03</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st2,  重発狂3, 集2, ppp2</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=9041b7e56fb1b8fb5217fa3ea4a66b8e" target="_blank" rel="noopener noreferrer">ステラオーダー [EXPERT]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:13</span>
+                            <span class="lamp-score">AA+481 / 85.6%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:08</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st3, 腕3, ppp2</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=72f2cf64d3679bde268e943bceedcd32" target="_blank" rel="noopener noreferrer">熱帯夜の祭り [EX]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:14</span>
+                            <span class="lamp-score">MAX-271 / 96.3%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:14</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"></span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=407c4dcd039431f64da06c86b65e795d" target="_blank" rel="noopener noreferrer">My 8bit Reality [Curious Collection]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:52</span>
+                            <span class="lamp-score">AA+320 / 83.5%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:18</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"></span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=95f99a9c91102aee08d489348b5f1e06" target="_blank" rel="noopener noreferrer">Synthesizer M.H. [UNINSTALL]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:64</span>
+                            <span class="lamp-score">A / 74.2%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:21</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"></span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=4599bfff2567bc4b3a75752b07f41f6c" target="_blank" rel="noopener noreferrer">E reviver -imaging you-(ManiaX)</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:38</span>
+                            <span class="lamp-score">AA+392 / 84.8%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:24</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"></span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=c0721b42a15138e7d274e2607cef2dff" target="_blank" rel="noopener noreferrer">荘厳なる朱き翼クリムゾン[EX]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:48</span>
+                            <span class="lamp-score">AA+68 / 79.3%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:27</div>
+            <div class="timeline-dot" style="background: #99ccff;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">dy(sub)0,  重発狂4</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=94db34de346eba42093fad5f541496da" target="_blank" rel="noopener noreferrer">LiRecTRiC -ReVivAl-</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:61</span>
+                            <span class="lamp-score">AA+157 / 80.2%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:31</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"></span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=a53ddf46fbb306831d1382ef2e75fe73" target="_blank" rel="noopener noreferrer">only my minimal (EXTREME)</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:57</span>
+                            <span class="lamp-score">A / 76.4%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:35</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">★23, ★★3, ✡23</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=34ef021066ca17f8014bd6bc0973453d" target="_blank" rel="noopener noreferrer">アズール リミックス &lt;MANIAC&gt;</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:106</span>
+                            <span class="lamp-score">B / 64.2%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:39</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">★24, 双4</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=5978fad340afbc123cdd28945bf1e57d" target="_blank" rel="noopener noreferrer">ホーリーサンバランド -LAST BOSS-</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:97</span>
+                            <span class="lamp-score">A / 74.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:44</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st6, 集6, ppp6</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=948bdda628600d3984fc8b68459f6a85" target="_blank" rel="noopener noreferrer">Bent shout [Intense]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:189</span>
+                            <span class="lamp-score">A / 69.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:48</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=5562b239fe20dce4987cf0ac41f00919" target="_blank" rel="noopener noreferrer">Open your Parasol [Nightmare-]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:205</span>
+                            <span class="lamp-score">B / 65.4%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:53</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=d1abddb7d8e1ee21edd2ccb5cf78cdd8" target="_blank" rel="noopener noreferrer">Heritage of Ancient [Overjoy]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:182</span>
+                            <span class="lamp-score">A / 71.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">16:56</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=e7ee67a6b998c5267ced515e8ffb92e3" target="_blank" rel="noopener noreferrer">amen-amen [+懺悔+]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:146</span>
+                            <span class="lamp-score">A / 68.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:01</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集5, ppp6</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=0a7e1ba8fd8f67fb256a579df156c91d" target="_blank" rel="noopener noreferrer">私のアニメ愛を止められなかったお前らが悪い！ [Intense2]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:172</span>
+                            <span class="lamp-score">A / 68.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:03</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 重発狂5,  dl5, 集5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bb084a4a2fafe3ce3281ea33fd4f16f8" target="_blank" rel="noopener noreferrer">日溜りの街－あ！－[ExtremeSpeed]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:141</span>
+                            <span class="lamp-score">B / 63.7%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:06</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 重発狂5,  dl5, 集5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bb084a4a2fafe3ce3281ea33fd4f16f8" target="_blank" rel="noopener noreferrer">日溜りの街－あ！－[ExtremeSpeed]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:126</span>
+                            <span class="lamp-score">B / 63.0%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:10</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 重発狂5,  dl5, 集5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bb084a4a2fafe3ce3281ea33fd4f16f8" target="_blank" rel="noopener noreferrer">日溜りの街－あ！－[ExtremeSpeed]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:100</span>
+                            <span class="lamp-score">B / 65.6%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:14</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st0,  重発狂0, 集0, ppp-12</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=97c934c57b4c8295b9b257cf40f4c964" target="_blank" rel="noopener noreferrer">幸せの在り方 -fall into the Morion- [Mademoiselle]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:5</span>
+                            <span class="lamp-score">AAA+43 / 89.8%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:18</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> dl6, 集6</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=c3ccbbbae61d0c9cdc46a25527413f71" target="_blank" rel="noopener noreferrer">FORBIDDEN [SEAL]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:207</span>
+                            <span class="lamp-score">B / 64.5%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:21</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集6, ppp7</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=3421b8e6640294fe0512f3ae5e473102" target="_blank" rel="noopener noreferrer">Bent shout [cry out]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:220</span>
+                            <span class="lamp-score">B / 66.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:25</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 連打複合5, 集6</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=2b00ff288a3e455e01e6fd86dbe5fedf" target="_blank" rel="noopener noreferrer">A.B.L.D. [M.J.L.D.]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:185</span>
+                            <span class="lamp-score">B / 62.6%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:30</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st6,  重発狂6, 集6</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=af0a6d6760d31da7492658fd33d712bb" target="_blank" rel="noopener noreferrer">Puckish Angel [Bivdu]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:154</span>
+                            <span class="lamp-score">A / 72.7%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:33</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 連打複合7, 集7, ppp7</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=59f525c1e82b81a80810d4f4f012287d" target="_blank" rel="noopener noreferrer">PHAZE UPPER [Ain&apos;t too proud to rely on!]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:143</span>
+                            <span class="lamp-score">A / 71.9%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:38</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集7, ppp7</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=3a7ef24207dfe85729607a0901328f04" target="_blank" rel="noopener noreferrer">T.Y.H.Y. [STAY GOLD]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:179</span>
+                            <span class="lamp-score">A / 70.2%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:41</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集7, ppp7</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=3a7ef24207dfe85729607a0901328f04" target="_blank" rel="noopener noreferrer">T.Y.H.Y. [STAY GOLD]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:154</span>
+                            <span class="lamp-score">A / 69.7%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:46</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集7, ppp7</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=3a7ef24207dfe85729607a0901328f04" target="_blank" rel="noopener noreferrer">T.Y.H.Y. [STAY GOLD]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:152</span>
+                            <span class="lamp-score">A / 68.9%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:50</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集7, ppp7</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=3a7ef24207dfe85729607a0901328f04" target="_blank" rel="noopener noreferrer">T.Y.H.Y. [STAY GOLD]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:165</span>
+                            <span class="lamp-score">A / 68.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">17:55</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集7, ppp7</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=3a7ef24207dfe85729607a0901328f04" target="_blank" rel="noopener noreferrer">T.Y.H.Y. [STAY GOLD]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:165</span>
+                            <span class="lamp-score">A / 68.0%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:03</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">腕7, 集7, ppp7</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=e5d971e45ac7cd546612bf837c308cbe" target="_blank" rel="noopener noreferrer">R4T5 [G4CH1]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:153</span>
+                            <span class="lamp-score">A / 67.0%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:07</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集8</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=28cb5283577fa4c33b655b53da62f6d0" target="_blank" rel="noopener noreferrer">星の果てのアトリウム [7645]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:423</span>
+                            <span class="lamp-score">A / 67.3%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:13</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">腕8, 集8</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=50de6b7068b84684ac924146a798e016" target="_blank" rel="noopener noreferrer">Natsuiroscape [Climax]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:127</span>
+                            <span class="lamp-score">A / 73.0%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:18</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 連打複合8, 集8, ppp8</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=9cac3cb6f28ad4b541bce5779b190cf4" target="_blank" rel="noopener noreferrer">Brave My Soul [Brave Must Die]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:215</span>
+                            <span class="lamp-score">B / 65.2%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:22</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集8</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=6f842b8d97b1e9a00809406128d31957" target="_blank" rel="noopener noreferrer">チモシー健康ジャズ [HARMFUL]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:226</span>
+                            <span class="lamp-score">A / 69.2%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:27</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">st8,  連打複合8, 集8, ppp8</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=c4d544a3a580efe20778ebd5386e5514" target="_blank" rel="noopener noreferrer">Χαρων [Realm 5: The Netherworld - Transcend]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:257</span>
+                            <span class="lamp-score">A / 68.2%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:31</div>
+            <div class="timeline-dot" style="background: #aaaaaa;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集8</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=746b103154f4664c07491d8b9a5e3c9a" target="_blank" rel="noopener noreferrer">Time Destruction [Ain&apos;t too proud to rely on!]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:333</span>
+                            <span class="lamp-score">B / 66.5%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:36</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 重発狂3, 集3</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=82f352d02eb99e889eb4aa7023f70e48" target="_blank" rel="noopener noreferrer">Stargaze Station [UNIVERSE]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:81</span>
+                            <span class="lamp-score">AA+67 / 78.8%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:40</div>
+            <div class="timeline-dot" style="background: #ff9999;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集3, ppp3</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=5695b7a20586b8d25b342f122d4a0fbc" target="_blank" rel="noopener noreferrer">ジュウゴヤライダー [無免許]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:59</span>
+                            <span class="lamp-score">AA+322 / 82.2%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:43</div>
+            <div class="timeline-dot" style="background: #99ccff;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 連打複合3, 集3</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=84d8576fba284231a03b807b4c041ef2" target="_blank" rel="noopener noreferrer">Lovelycharm [Here I Stand]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:64</span>
+                            <span class="lamp-score">AA+74 / 79.4%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:47</div>
+            <div class="timeline-dot" style="background: #99ccff;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels"> 重発狂4, 集4</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=5ae4ca8e7ed15156acb5ab87f441f22c" target="_blank" rel="noopener noreferrer">振り向かない黄泉の道(uet Remix) [Kvama]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:113</span>
+                            <span class="lamp-score">A / 76.2%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:51</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集4, ppp4</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=620e56fcc62b80a05057f6ac29d67b20" target="_blank" rel="noopener noreferrer">Beat him to the Sharks! [POWER]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:86</span>
+                            <span class="lamp-score">AA+18 / 78.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">18:59</div>
+            <div class="timeline-dot" style="background: #99ff99;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">集5, ppp5</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=59dc5c4bdad7c71fafc4d903ec6a60a5" target="_blank" rel="noopener noreferrer">Winger… [不滅のツバサ]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:119</span>
+                            <span class="lamp-score">A / 72.1%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item" onclick="toggleRowSelection(this, event)" oncontextmenu="toggleHighlight(this, event)">
+            <input type="checkbox" class="row-checkbox" onchange="updateRowStyle(this)">
+            <div class="time-label">19:07</div>
+            <div class="timeline-dot" style="background: #ffcc66;"></div>
+            <div class="timeline-content">
+                <div class="song-info-row">
+                    <span class="levels">ppp-4</span>
+                    <span class="title"> <a class="ir-link" href="https://bms-ir.org/new/song?songmd5=bbc0123e13610f373fe3c07a56ec5751" target="_blank" rel="noopener noreferrer">complement [INSANE]</a></span>
+                    <span class="right-info">
+                        <span class="stat-group">
+                            <span class="lamp-bp">BP:9</span>
+                            <span class="lamp-score">MAX-222 / 94.9%</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div class="control-panel" id="controlPanel" data-html2canvas-ignore="true">
+        <button class="control-btn" id="viewToggleBtn" onclick="toggleView()">差分タイムライン表示</button>
+        <button class="control-btn" onclick="toggleMode()">レイアウト編集</button>
+        <button class="control-btn" onclick="takeScreenshot()">画像として保存</button>
+    </div>
+<div style="height: 40px; width: 100%;"></div>
+</div>
+
+<script>
+let isEditMode = false;
+let currentViewIndex = 0;
+
+document.addEventListener('click', function(e) {
+    if (isEditMode && e.target.closest && e.target.closest('a.ir-link')) e.preventDefault();
+});
+
+function toggleView() {
+    const diffView = document.getElementById('diffView');
+    const timelineView = document.getElementById('timelineView');
+    const historyTimelineView = document.getElementById('historyTimelineView');
+    const btn = document.getElementById('viewToggleBtn');
+
+    const viewList = [];
+    if (diffView) {
+        viewList.push({
+            el: diffView,
+            displayStyle: 'flex',
+            nextBtnText: timelineView ? '差分タイムライン表示' : (historyTimelineView ? '全件タイムライン表示' : '差分リスト表示に戻す')
+        });
+    }
+    if (timelineView) {
+        viewList.push({
+            el: timelineView,
+            displayStyle: 'block',
+            nextBtnText: historyTimelineView ? '全件タイムライン表示' : '差分リスト表示に戻す'
+        });
+    }
+    if (historyTimelineView) {
+        viewList.push({
+            el: historyTimelineView,
+            displayStyle: 'block',
+            nextBtnText: '差分リスト表示に戻す'
+        });
+    }
+
+    if (viewList.length <= 1) return;
+
+    currentViewIndex = (currentViewIndex + 1) % viewList.length;
+
+    viewList.forEach(v => {
+        if (v.el) v.el.style.display = 'none';
+    });
+
+    const activeView = viewList[currentViewIndex];
+    if (activeView && activeView.el) {
+        activeView.el.style.display = activeView.displayStyle;
+    }
+
+    if (btn && activeView) {
+        btn.innerText = activeView.nextBtnText;
+    }
+}
+
+function toggleMode() {
+    isEditMode = !isEditMode;
+    document.body.classList.toggle('edit-mode', isEditMode);
+    
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(section => {
+        const items = section.querySelectorAll('li');
+        let visibleCount = 0;
+        let hiddenCount = 0;
+        items.forEach(item => {
+            const cb = item.querySelector('.row-checkbox');
+            if (isEditMode) {
+                item.classList.remove('hidden-row');
+                section.classList.remove('hidden-section');
+            } else {
+                if (cb && cb.checked) {
+                    item.classList.add('hidden-row');
+                    hiddenCount++;
+                } else {
+                    item.classList.remove('hidden-row');
+                    visibleCount++;
+                }
+            }
+        });
+        
+        const hiddenLabel = section.querySelector('.hidden-count');
+        if (!isEditMode) {
+            section.classList.remove('hidden-section');
+            if (hiddenLabel) {
+                if (hiddenCount > 0) {
+                    hiddenLabel.textContent = '+' + hiddenCount + '件';
+                    hiddenLabel.style.display = 'block';
+                } else {
+                    hiddenLabel.style.display = 'none';
+                }
+            }
+        } else {
+            if (hiddenLabel) hiddenLabel.style.display = 'none';
+        }
+    });
+
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    timelineItems.forEach(item => {
+        const cb = item.querySelector('.row-checkbox');
+        if (isEditMode) {
+            item.classList.remove('hidden-row');
+        } else {
+            if (cb && cb.checked) {
+                item.classList.add('hidden-row');
+            } else {
+                item.classList.remove('hidden-row');
+            }
+        }
+    });
+}
+function updateRowStyle(checkbox) {
+    if (checkbox.checked) { checkbox.parentElement.classList.add('marked-for-deletion'); } 
+    else { checkbox.parentElement.classList.remove('marked-for-deletion'); }
+}
+function toggleRowSelection(liElement, event) {
+    if (!isEditMode) return;
+    if (event.target.type === 'checkbox') return;
+    const cb = liElement.querySelector('.row-checkbox');
+    if (cb) { cb.checked = !cb.checked; updateRowStyle(cb); }
+}
+
+function toggleHighlight(liElement, event) {
+    event.preventDefault();
+    liElement.classList.toggle('highlighted');
+}
+
+function takeScreenshot() {
+    if (isEditMode) toggleMode();
+    
+    const target = document.querySelector('.container');
+    if (!target) return;
+
+    target.classList.add('screenshot-mode');
+    
+    setTimeout(() => {
+        html2canvas(target, { 
+            backgroundColor: "#f9f9f9", 
+            scale: 2,
+            scrollY: -window.scrollY,
+            windowWidth: target.scrollWidth,
+            useCORS: true 
+        }).then(canvas => {
+            let link = document.createElement('a');
+            link.download = `.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            target.classList.remove('screenshot-mode');
+        }).catch(err => {
+            console.error("Screenshot failed:", err);
+            alert("Failed to take screenshot.");
+            target.classList.remove('screenshot-mode');
+        });
+    }, 150);
+}
+</script>
+</body>
+</html>
