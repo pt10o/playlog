@@ -1,0 +1,136 @@
+/* BMS PUREI ROGU — TOP / 月一覧ページ用スタイル
+   日付ページ (20xx/xx/xx.html) は別ツール生成のため対象外。 */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background-color: #f9f9f9;
+  background-image: radial-gradient(#e3e3e3 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  color: #333;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 18px 56px;
+}
+
+/* TOP ヘッダー */
+.site-header { text-align: center; margin-bottom: 26px; }
+.dots { display: flex; justify-content: center; gap: 5px; margin-bottom: 12px; }
+.dots span { width: 10px; height: 10px; border: 2px solid #333; }
+.dots .d1 { background: #ffb6c1; }
+.dots .d2 { background: #ffdfba; }
+.dots .d3 { background: #baffc9; }
+.dots .d4 { background: #bae1ff; }
+.logo {
+  font-family: "DotGothic16", sans-serif;
+  font-size: 40px;
+  letter-spacing: 2px;
+  margin: 0;
+  color: #333;
+}
+.tagline { margin: 6px 0 0; font-size: 13px; color: #888; letter-spacing: 3px; }
+
+/* 年見出し */
+.year {
+  font-family: "DotGothic16", sans-serif;
+  font-size: 20px;
+  color: #555;
+  margin: 26px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.year::after { content: ""; flex: 1; border-top: 2px dotted #ccc; }
+
+/* カードグリッド */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.grid li { margin: 0; }
+.grid a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 76px;
+  padding: 10px 6px;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid #333;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 #ddd;
+  transition: transform .08s ease, box-shadow .08s ease;
+  position: relative;
+}
+.grid a:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #cfcfcf; }
+.grid a:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #ddd; }
+
+.num { font-family: "DotGothic16", sans-serif; font-size: 26px; line-height: 1; }
+.sub { font-size: 11px; color: #999; letter-spacing: 1px; }
+
+/* 最新カード: TOPは先頭セクションの先頭月、月ページは先頭日 */
+body.top .year-section:first-of-type .grid li:first-child { grid-column: span 2; }
+body.month .grid li:first-child { grid-column: span 2; }
+body.top .year-section:first-of-type .grid li:first-child a,
+body.month .grid li:first-child a {
+  background: linear-gradient(135deg, rgba(255,182,193,.45), rgba(255,223,186,.45), rgba(186,255,201,.45));
+  box-shadow: 4px 4px 0 #f3c6cf;
+}
+body.top .year-section:first-of-type .grid li:first-child a::after,
+body.month .grid li:first-child a::after {
+  content: "最新";
+  position: absolute;
+  top: -10px;
+  right: 8px;
+  font-family: "DotGothic16", sans-serif;
+  font-size: 12px;
+  background: #333;
+  color: #fff;
+  padding: 1px 8px;
+  border-radius: 3px;
+}
+
+/* 月ページ */
+.back {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 16px;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  border: 2px solid #333;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #ddd;
+}
+.back:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #cfcfcf; }
+.month-title {
+  font-family: "DotGothic16", sans-serif;
+  font-size: 34px;
+  margin: 0 0 4px;
+  color: #333;
+  letter-spacing: 2px;
+}
+.month-note { margin: 0 0 20px; font-size: 13px; color: #888; }
+.week { font-size: 12px; font-weight: bold; color: #888; }
+.week.sat { color: #5b8dd9; }
+.week.sun { color: #e06c8a; }
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .logo { font-size: 30px; }
+  .wrap { padding: 20px 12px 44px; }
+}
